@@ -1,0 +1,43 @@
+name: Launch Kaggle AI Agent
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [run-agent]
+
+jobs:
+  trigger-kaggle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Kaggle CLI
+        run: pip install -q kaggle
+
+      - name: Configure Kaggle credentials
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          mkdir -p ~/.kaggle
+          printf '{"username":"%s","key":"%s"}\n' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json
+          chmod 600 ~/.kaggle/kaggle.json
+
+      - name: Push and run Kaggle worker notebook
+        working-directory: kaggle
+        run: kaggle kernels push -p .
+
+      - name: Check initial kernel status
+        env:
+          KERNEL_REF: ${{ secrets.KAGGLE_USERNAME }}/personal-ai-agent-worker
+        run: |
+          sleep 15
+          kaggle kernels status "$KERNEL_REF"
