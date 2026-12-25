@@ -45,7 +45,7 @@ jobs:
       - name: Check initial kernel status
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY }}
-          KERNEL_REF: ${{ secrets.KAGGLE_USERNAME }}/personal-ai-agent-worker
+        KERNEL_REF: thanhtet/personal-ai-agent-worker
         run: |
           sleep 15
           kaggle kernels status "$KERNEL_REF"
