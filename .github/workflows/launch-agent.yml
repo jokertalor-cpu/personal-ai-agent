@@ -42,10 +42,9 @@ jobs:
           python3 -c "import json; json.load(open('worker.ipynb')); print('worker.ipynb OK')"
           kaggle kernels push -p .
 
-      - name: Check initial kernel status
-        env:
-          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY }}
-        KERNEL_REF: thanhtet/personal-ai-agent-worker
-        run: |
+          - name: Check initial kernel status
+             env:
+             KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY }}
+             KERNEL_REF: thanhtet/personal-ai-agent-worker
           sleep 15
           kaggle kernels status "$KERNEL_REF"
