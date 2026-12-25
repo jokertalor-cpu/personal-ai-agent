@@ -45,7 +45,11 @@ jobs:
             exit 0
           fi
 
-          kaggle kernels push -p . || python3 -c "import kaggle; kaggle.api.kernels_push('.')"
+          rm -rf /tmp/krun && mkdir -p /tmp/krun
+          kaggle kernels pull -p /tmp/krun -m thanhtet/personal-ai-agent-worker
+          cat /tmp/krun/kernel-metadata.json
+          cp worker.ipynb "/tmp/krun/$(python3 -c "import json; print(json.load(open('/tmp/krun/kernel-metadata.json'))['code_file'])")"
+          kaggle kernels push -p /tmp/krun
 
       - name: Check initial kernel status
         env:
