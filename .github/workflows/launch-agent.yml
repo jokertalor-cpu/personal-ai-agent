@@ -37,6 +37,9 @@ jobs:
             printf '{"username":"%s","key":"%s"}\n' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json
             chmod 600 ~/.kaggle/kaggle.json
           fi
+          ls -la
+          python3 -c "import json; json.load(open('kernel-metadata.json')); print('metadata OK')"
+          python3 -c "import json; json.load(open('worker.ipynb')); print('worker.ipynb OK')"
           kaggle kernels push -p .
 
       - name: Check initial kernel status
