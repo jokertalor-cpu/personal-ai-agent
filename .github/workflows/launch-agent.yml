@@ -45,11 +45,8 @@ jobs:
             exit 0
           fi
 
-          rm -rf /tmp/krun && mkdir -p /tmp/krun
-          kaggle kernels pull -p /tmp/krun -m thanhtet/personal-ai-agent-worker
-          cat /tmp/krun/kernel-metadata.json
-          cp worker.ipynb "/tmp/krun/$(python3 -c "import json; print(json.load(open('/tmp/krun/kernel-metadata.json'))['code_file'])")"
-          kaggle kernels push -p /tmp/krun
+          # repo ထဲက kernel-metadata.json (dataset_sources ပါ) ကို တိုက်ရိုက်သုံးမယ်
+          kaggle kernels push -p . --accelerator NvidiaTeslaT4
 
       - name: Check initial kernel status
         env:
